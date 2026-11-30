@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mano — Teste Vercel</title>
+<style>body{font-family:system-ui;background:#0A0D12;color:#E8F6F8;margin:0;padding:20px}
+h1{font-size:20px}.card{background:#11161d;border:1px solid #1e2a33;border-radius:14px;padding:14px;margin:12px 0}
+.autor{color:#00E5FF;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+input,button{font-size:16px;padding:10px;border-radius:10px;border:1px solid #2a3a44}
+button{background:#00E5FF;color:#04222a;border:0;font-weight:700}</style></head>
+<body><h1>Teste Vercel — Mano lê e escreve</h1>
+<div class="card"><div class="autor">Conteúdo compartilhado (vem de conteudo.json — o Mano lê e edita este arquivo)</div>
+<div id="lista">Carregando…</div></div>
+<div class="card"><div class="autor">Só neste aparelho (localStorage — o Mano NÃO vê)</div>
+<div id="local"></div>
+<input id="txt" placeholder="Escreva algo aqui"> <button onclick="add()">Adicionar</button></div>
+<script>
+fetch('conteudo.json').then(r=>r.json()).then(d=>{
+ document.getElementById('lista').innerHTML=d.itens.map(i=>'<p><b>'+i.quem+':</b> '+i.texto+'<br><small>'+i.quando+'</small></p>').join('');
+}).catch(e=>{document.getElementById('lista').textContent='Erro ao ler conteudo.json';});
+function render(){const v=JSON.parse(localStorage.getItem('itens')||'[]');
+ document.getElementById('local').innerHTML=v.map(t=>'<p>'+t+'</p>').join('')||'<p><small>Nada ainda.</small></p>';}
+function add(){const t=document.getElementById('txt');if(!t.value)return;
+ const v=JSON.parse(localStorage.getItem('itens')||'[]');v.push(t.value);
+ localStorage.setItem('itens',JSON.stringify(v));t.value='';render();}
+render();
+</script></body></html>
